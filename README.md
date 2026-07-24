@@ -1,0 +1,145 @@
+# David Gjorgiev — Portfolio
+
+A fast, accessible, **zero-build** personal portfolio for a Computer Science Engineer, styled around a *Mr. Robot*–inspired hacker/terminal aesthetic — deep crimson + aqua on a dark terminal backdrop, with a live "executing commands" background, glitch text, and a signature animated dark/light theme switch.
+
+> **Live:** [davidgjorgiev.com](https://davidgjorgiev.com)
+
+---
+
+## Features
+
+- **Multi-page static site** — Home, Projects, Skills, Experience, Contact.
+- **Mr. Robot theme** — crimson (`#e01e3c`) + aqua (`#22d3ee`) accents, CRT scanlines, and a full-screen **live terminal background** that types out fake commands.
+- **Animated dark / light mode** — a circular reveal wipe powered by the **View Transitions API**, with a graceful instant-switch fallback. The light theme is based on the developer-friendly **Catppuccin Latte** palette.
+- **Glitch & hacker motion** — RGB-split + character-scramble glitch on headings, a decrypt-scramble logo hover, scroll-reveal, count-up stats, and floating code orbiting the avatar.
+- **"System monitor" stats panel** — a terminal-window widget with animated meter bars and count-up numbers.
+- **Draw-on card borders** — the red border animates from the bottom-middle outward and up on hover (SVG stroke animation that follows each card's rounded corners).
+- **Animated page-transition loader** — an `fsociety` boot screen between page navigations.
+- **Fully responsive** — reworked layouts down to small phones, with a mobile readability veil over the terminal background.
+- **Accessibility-aware** — honors `prefers-reduced-motion` (animations degrade gracefully), semantic markup, keyboard-focusable controls.
+- **Data-driven** — projects, skills, and reviews are plain JS arrays; add an entry and it renders everywhere.
+
+---
+
+## Tech Stack
+
+| Area | Technology |
+|------|------------|
+| Markup | HTML5 (5 static pages) |
+| Styling | Custom CSS3 (CSS variables, no framework) |
+| Scripting | Vanilla JavaScript (ES6+), no build step |
+| Animation | [GSAP](https://gsap.com/) + ScrollTrigger, [Typed.js](https://mattboldt.com/demos/typed-js/) |
+| Native APIs | View Transitions, IntersectionObserver, ResizeObserver |
+| Fonts | Google Fonts — Space Grotesk, Inter, JetBrains Mono |
+| Forms | [Formspree](https://formspree.io/) |
+| Icons | [Devicon](https://devicon.dev/), [SVG Repo](https://www.svgrepo.com/) |
+| Hosting | Static shared hosting (Namecheap) |
+
+No bundler, transpiler, or package manager — everything runs directly in the browser. Third-party libraries are loaded from CDNs.
+
+---
+
+## 📁 Project Structure
+
+```
+public_html/
+├── index.html            # Home (hero, stats, featured projects, tech, reviews)
+├── projects.html         # Filterable project grid + image gallery
+├── skills.html           # Skills grouped by category
+├── experience.html       # Work / education timeline + certifications
+├── contact.html          # Contact form (Formspree) + map
+├── css/
+│   └── style.v3.css       # Single stylesheet (design system + all components)
+├── js/
+│   └── main.v3.js         # Single script (data, rendering, animations)
+└── assets/
+    ├── David_Gjorgiev_CV.pdf
+    ├── favicon/           # Favicons + web manifest
+    ├── images/            # Avatar, project shots, review avatar, OG image
+    └── videos/
+```
+
+> **Note on filenames:** the CSS/JS use versioned names (`style.v3.css`, `main.v3.js`). See [Deployment & caching](#-deployment--caching).
+
+---
+
+## Running Locally
+
+Because the nav uses clean URLs (`/projects`, `/skills`, …), preview it through a local static server rather than opening the files directly with `file://`.
+
+```bash
+# From the public_html directory:
+
+# Python 3
+python -m http.server 8080
+
+# or Node
+npx serve .
+```
+
+Then open `http://localhost:8080`.
+
+> Clean URLs like `/projects` resolve to `projects.html` via the host's URL rewriting in production. Locally you may need to hit `projects.html` directly, or use a server that maps extensionless routes.
+
+---
+
+## Customizing
+
+Most content lives in **`js/main.v3.js`** as arrays near the top:
+
+- `projects` — each entry: `title`, `desc`, `tags`, `img`, `demo`, `repo`, `media` (gallery images). Tags drive the Projects-page filter (`Client`, `Personal`, `Web`, `Mobile`, `Bot Dev`).
+- `skills` — each entry: `category`, `name`, `level` (`Beginner` / `Intermediate` / `Advanced`), `icon` (URL).
+- `reviews` — each entry: `name`, `role`, `avatar`, `rating`, `text`.
+
+### Theme colors
+Defined as CSS custom properties at the top of **`css/style.v3.css`**:
+- `:root { … }` — dark (default) theme
+- `[data-theme="light"] { … }` — light theme
+
+Key tokens: `--accent` (crimson), `--accent-2` (aqua), `--grad`, `--bg`, `--text`, `--muted`.
+
+### Tuning knobs (documented inline in the code)
+| What | Where |
+|------|-------|
+| Terminal typing speed / line count / pause | `js/main.v3.js` → `initTerminalBg()` → the `===== TERMINAL TUNING =====` block (`TYPE_SPEED`, `LINE_PAUSE`, `MAX`) |
+| How high the terminal lines reach | `css/style.v3.css` → `.term-scroll` `padding` (top value) + `mask-image` top fade % |
+| Background scanline visibility | `css/style.v3.css` → `.term-scanlines` (alpha in the gradient + `opacity`) |
+| Contact form endpoint | `contact.html` → `initContactForm('https://formspree.io/f/XXXX')` |
+
+---
+
+## Deployment & Caching
+
+Deploy by uploading the contents of `public_html/` to your web root.
+
+**Important — aggressive host caching.** Shared hosts (e.g. Namecheap / LiteSpeed, or Cloudflare) often cache static assets **by path** and ignore `?v=` query strings. To guarantee visitors get fresh CSS/JS after a change:
+
+1. Rename the changed file with a new version (e.g. `style.v3.css` → `style.v4.css`, `main.v3.js` → `main.v4.js`).
+2. Update the `<link>` / `<script>` references in all five HTML files.
+3. (Optional) Purge the LiteSpeed / Cloudflare cache in the hosting panel.
+
+The page loader's critical CSS and hide logic are **inlined in each page's `<head>`**, so the site never gets stuck behind the loader even if an external file is momentarily cached or fails to load.
+
+---
+
+## Accessibility & Performance
+
+- Respects `prefers-reduced-motion`: the terminal slows, orbit/glitch animations stop, and the theme switch becomes instant.
+- Solid (non–backdrop-filtered) card surfaces and native scrolling for smooth performance.
+- Lazy-loaded images, preconnected font origins, and OpenGraph/Twitter meta on every page.
+
+---
+
+## Contact
+
+- **Email:** davidgorgiev6@gmail.com
+- **LinkedIn:** [david-gjorgiev](https://www.linkedin.com/in/david-gjorgiev-bb02851a0/)
+- **GitHub:** [DavidGjorgiev314](https://github.com/DavidGjorgiev314)
+
+---
+
+## License
+
+© David Gjorgiev. All rights reserved.
+
+Code may be referenced for learning; personal content, copy, images, and branding are not licensed for reuse.
