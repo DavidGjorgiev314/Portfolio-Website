@@ -62,7 +62,7 @@ const projects = [
     img: './assets/images/project5.webp',
     demo: '#',
     repo: 'https://github.com/DavidGjorgiev314/primetech.git',
-    media: ['./assets/images/project5_01.png', './assets/images/project5_02.png', './assets/images/project5_03.png', './assets/images/project5_04.png', './assets/images/project5_05.png', './assets/images/project5_06.png'],
+    media: ['./assets/images/project5_01.webp', './assets/images/project5_02.webp', './assets/images/project5_03.webp', './assets/images/project5_04.webp', './assets/images/project5_05.webp', './assets/images/project5_06.webp'],
   },
   {
     id: 7,
