@@ -1038,7 +1038,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initThemeToggle();
   initSmoothScroll();
   initGallery();
-  initZoomModal();
   initTerminalBg();
   initTypedRoles();
   initCounters();
@@ -1060,5 +1059,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('certs-container')) renderCertifications();
   if (document.getElementById('contact-form')) initContactForm('https://formspree.io/f/xyzgpjay');
 
+  // Re-run modules that depend on dynamically-rendered content
+  initZoomModal();
   initCardBorders();
 });
