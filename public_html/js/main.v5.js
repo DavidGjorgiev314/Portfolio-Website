@@ -1,11 +1,3 @@
-/* ==========================================================================
-   David Gjorgiev — Portfolio (Remaster) · main.v5.js
-   Data lives in data.js — edit arrays there to update content.
-   Performance: terminal/rain/orbit pause on tab-away, native scrolling,
-   GSAP with ScrollTrigger, lazy images, visibility-aware animations.
-   ========================================================================== */
-
-/* --------------------------------------------------------- Icon helpers */
 const ICONS = {
   demo: '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
   repo: '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>',
@@ -14,7 +6,6 @@ const ICONS = {
 
 const CARD_BORDER_SVG = '<svg class="card-border" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 100 H100 V0 H50"/><path pathLength="1" d="M50 100 H0 V0 H50"/></svg>';
 
-/* --------------------------------------------------------- Project cards */
 function buildProjectCard(p) {
   const tagsHtml = p.tags.map(t => '<span class="tag-pill">' + t + '</span>').join('');
   const hasMedia = p.media && p.media.length > 0;
@@ -85,7 +76,6 @@ function initFilterBar() {
   });
 }
 
-/* ----------------------------------------------------------- Skills */
 function renderSkillsScroll() {
   var row = document.getElementById('skills-scroll');
   if (!row) return;
@@ -122,7 +112,6 @@ function renderSkills() {
   initScrollReveal();
 }
 
-/* ----------------------------------------------------------- Reviews */
 function renderReviews() {
   var grid = document.getElementById('reviews-grid');
   if (!grid) return;
@@ -162,7 +151,6 @@ function renderStars(rating) {
   return starFull.repeat(full) + (half ? starHalf : '') + starEmpty.repeat(empty);
 }
 
-/* ------------------------------------------------------- Certifications */
 function renderCertifications() {
   var container = document.getElementById('certs-container');
   if (!container) return;
@@ -179,7 +167,6 @@ function renderCertifications() {
   });
 }
 
-/* ----------------------------------------------------- Contact form */
 function initContactForm(actionUrl) {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -213,7 +200,6 @@ function initContactForm(actionUrl) {
   });
 }
 
-/* --------------------------------------------------------------- Nav */
 function highlightNav() {
   var page = location.pathname.split('/').pop() || '/';
   document.querySelectorAll('.nav-links a').forEach(function(a) {
@@ -239,14 +225,12 @@ function initHamburger() {
   });
 }
 
-/* ------------------------------------------------- Motion preferences */
 var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (window.gsap && window.ScrollTrigger) {
   try { gsap.registerPlugin(ScrollTrigger); } catch (e) {}
 }
 
-/* ------------------------------------------------- Scroll reveal (GSAP + IO) */
 var _ioReveal;
 function initScrollReveal() {
   var els = document.querySelectorAll('.reveal:not(.revealed)');
@@ -285,7 +269,6 @@ window.addEventListener('load', function() {
   }, 1800);
 });
 
-/* ------------------------------------------------- Scroll UI (native) */
 var lenis = null;
 function initSmoothScroll() {
   var ticking = false;
@@ -311,7 +294,6 @@ function initSmoothScroll() {
   });
 }
 
-/* ---------------------------------------------- Scroll-aware nav + progress */
 var _lastScroll = 0;
 function updateScrollUI(scroll, limit) {
   var bar = document.getElementById('scroll-progress');
@@ -324,7 +306,6 @@ function updateScrollUI(scroll, limit) {
   _lastScroll = scroll;
 }
 
-/* ------------------------------------------------- Hero intro (GSAP) */
 function initHeroIntro() {
   if (!window.gsap || prefersReduced) return;
   var hero = document.querySelector('.hero');
@@ -346,7 +327,6 @@ function initHeroIntro() {
   }
 }
 
-/* ------------------------------------------------- Animated hero roles */
 function initTypedRoles() {
   var el = document.getElementById('typed-roles');
   if (!el) return;
@@ -366,7 +346,6 @@ function initTypedRoles() {
   }
 }
 
-/* ------------------------------------------------- Count-up stats */
 function initCounters() {
   var nums = document.querySelectorAll('.stat-num[data-count]');
   if (!nums.length) return;
@@ -393,7 +372,6 @@ function initCounters() {
   nums.forEach(function(n) { io.observe(n); });
 }
 
-/* --------------------------------------- Theme toggle + view transition */
 function updateToggleLabel(theme) {
   var label = document.querySelector('.theme-toggle .toggle-label');
   if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
@@ -449,7 +427,6 @@ function animateThemeChange(next, btn) {
   });
 }
 
-/* ------------------------------------------------- Gallery modal */
 var galleryItems = [];
 var galleryIndex = 0;
 
@@ -509,7 +486,6 @@ function initGallery() {
   });
 }
 
-/* ------------------------------------------------- Cert zoom modal */
 function initZoomModal() {
   var modal = document.getElementById('imageModal');
   var modalImg = document.getElementById('modalImg');
@@ -641,7 +617,6 @@ function initZoomModal() {
   window.addEventListener('resize', function() { if (modal.classList.contains('is-active')) resetTransform(); });
 }
 
-/* --------------------------------------- Logo text-scramble */
 var TextScramble = (function() {
   function TextScramble(el) {
     this.el = el;
@@ -711,7 +686,6 @@ function initLogoScramble() {
   logo.addEventListener('focus', run);
 }
 
-/* ------------------------------------------ Terminal background */
 function initTerminalBg() {
   var host = document.getElementById('term-scroll');
   var rain = document.getElementById('term-rain');
@@ -845,7 +819,6 @@ function initTerminalBg() {
   });
 }
 
-/* ------------------------------------------ Floating code orbit */
 function initCodeOrbit() {
   var wrap = document.querySelector('.hero-img-wrap');
   if (!wrap) return;
@@ -904,7 +877,6 @@ function initCodeOrbit() {
   maybeRun();
 }
 
-/* ------------------------------------------ Scramble titles on reveal */
 function initScrambleTitles() {
   if (prefersReduced) return;
   var titles = document.querySelectorAll('.section-title');
@@ -922,7 +894,6 @@ function initScrambleTitles() {
   titles.forEach(function(t) { io.observe(t); });
 }
 
-/* --------------------------- Character glitch on .glitch elements */
 function initGlitchChars() {
   if (prefersReduced) return;
   var els = document.querySelectorAll('.glitch');
@@ -950,7 +921,6 @@ function initGlitchChars() {
   });
 }
 
-/* --------------------------- Stats panel reveal */
 function initStatsPanel() {
   var panel = document.querySelector('.stats-panel');
   if (!panel) return;
@@ -962,7 +932,6 @@ function initStatsPanel() {
   io.observe(panel);
 }
 
-/* --------------------------- Reusable character-scramble burst */
 function scrambleBurst(el, original, opts) {
   opts = opts || {};
   var ticks = opts.ticks || 8;
@@ -982,7 +951,6 @@ function scrambleBurst(el, original, opts) {
   }, interval);
 }
 
-/* --------------------------- Button label glitch on hover */
 function initButtonGlitch() {
   if (prefersReduced) return;
   document.querySelectorAll('.btn-primary').forEach(function(btn) {
@@ -994,7 +962,6 @@ function initButtonGlitch() {
   });
 }
 
-/* --------------------------- Textarea auto-grow */
 function initAutoGrowTextarea() {
   var ta = document.getElementById('message');
   if (!ta) return;
@@ -1005,7 +972,6 @@ function initAutoGrowTextarea() {
   ta.addEventListener('input', grow);
 }
 
-/* --------------------------- Rounded draw-on card borders */
 function initCardBorders() {
   var cards = document.querySelectorAll('.card, .review-card');
   if (!cards.length) return;
@@ -1038,7 +1004,6 @@ function initCardBorders() {
   }
 }
 
-/* --------------------------- Page transition loader */
 function initPageTransition() {
   var loader = document.getElementById('page-loader');
   if (!loader) return;
@@ -1058,14 +1023,12 @@ function initPageTransition() {
   });
 }
 
-/* ------------------------------------------------- GSAP setup */
 function initGsap() {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
   }
 }
 
-/* ------------------------------------------------- Boot */
 document.addEventListener('DOMContentLoaded', function() {
   initGsap();
   initPageTransition();
@@ -1089,7 +1052,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initAutoGrowTextarea();
   initScrollReveal();
 
-  // Page-specific rendering (no inline scripts needed)
   if (document.getElementById('featured-projects')) renderFeaturedProjects();
   if (document.getElementById('projects-grid')) { renderProjects(); initFilterBar(); }
   if (document.getElementById('skills-scroll')) renderSkillsScroll();
@@ -1098,6 +1060,5 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('certs-container')) renderCertifications();
   if (document.getElementById('contact-form')) initContactForm('https://formspree.io/f/xyzgpjay');
 
-  // Borders must init AFTER cards are rendered into the DOM
   initCardBorders();
 });

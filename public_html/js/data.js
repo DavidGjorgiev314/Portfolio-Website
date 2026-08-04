@@ -1,8 +1,3 @@
-/* ==========================================================================
-   David Gjorgiev — Portfolio · Data
-   Add/edit projects, skills, reviews, and certifications here.
-   ========================================================================== */
-
 const projects = [
   {
     id: 1,
@@ -132,7 +127,7 @@ const reviews = [
   {
     name: 'Teodora Ristovska',
     role: 'Amanet Gastro Point',
-    avatar: './assets/images/teodora_ristovska.webp',
+    avatar: './assets/images/teodora_ristovska.jpg',
     rating: 5,
     text: 'Beeing a manager of a restaurant is especially hard when you cannot coordinate with your staff, so when David came up with the idea for a website where the waiters can coordinate their own shifts, I was so relieved. This saved us a lot of time and it helps things run more smoothly!'
   }

@@ -1,8 +1,3 @@
-/* ==========================================================================
-   David Gjorgiev — Portfolio · Home page
-   ========================================================================== */
-
-/* --------------------------------------------------------------- Hero */
 .hero {
   display: grid;
   grid-template-columns: 1.35fr 0.9fr;
@@ -93,7 +88,6 @@
   transform: translateY(-3px);
 }
 
-/* Avatar */
 .hero-img-wrap {
   position: relative;
   justify-self: center;
@@ -175,7 +169,6 @@
 @keyframes float1 { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
 @keyframes float2 { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,10px,0); } }
 
-/* ------------------------------------ Stats panel */
 .stats-panel {
   position: relative;
   margin: 1rem 0 2.5rem;
@@ -327,7 +320,6 @@
   60%, 100% { transform: translateX(200%); }
 }
 
-/* Marquee (tech scroll) */
 .carousel-wrap {
   overflow: hidden;
   width: 100%;
@@ -348,7 +340,6 @@
 }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* Reviews */
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -397,7 +388,6 @@
 .review-stars { display: flex; align-items: center; gap: 2px; }
 .review-text { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
 
-/* Responsive for home page */
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; min-height: auto; padding-top: 2rem; }
   .hero-text { order: 2; }
