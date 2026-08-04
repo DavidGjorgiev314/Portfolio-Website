@@ -1087,7 +1087,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initGlitchChars();
   initButtonGlitch();
   initAutoGrowTextarea();
-  initCardBorders();
   initScrollReveal();
 
   // Page-specific rendering (no inline scripts needed)
@@ -1098,4 +1097,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('reviews-grid')) renderReviews();
   if (document.getElementById('certs-container')) renderCertifications();
   if (document.getElementById('contact-form')) initContactForm('https://formspree.io/f/xyzgpjay');
+
+  // Borders must init AFTER cards are rendered into the DOM
+  initCardBorders();
 });
