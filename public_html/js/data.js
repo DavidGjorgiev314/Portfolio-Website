@@ -128,6 +128,13 @@ const reviews = [
     avatar: './assets/images/lidija_ristovska.webp',
     rating: 5,
     text: 'David Gjorgiev is a true genius. He created the waiting room management program for the Asklepios Polyclinic in exactly ONE DAY, respecting the personalized needs of my PZU. Since I have been using his creative digital solution, both patients and staff, we are ALL very happy. I highly recommend David Gjorgiev as the answer to your digital, IT challenges.'
+  },
+  {
+    name: 'Teodora Ristovska',
+    role: 'Amanet Gastro Point',
+    avatar: './assets/images/teodora_ristovska.webp',
+    rating: 5,
+    text: 'Beeing a manager of a restaurant is especially hard when you cannot coordinate with your staff, so when David came up with the idea for a website where the waiters can coordinate their own shifts, I was so relieved. This saved us a lot of time and it helps things run more smoothly!'
   }
 ];
 

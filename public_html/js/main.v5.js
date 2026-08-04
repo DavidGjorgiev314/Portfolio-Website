@@ -1089,4 +1089,13 @@ document.addEventListener('DOMContentLoaded', function() {
   initAutoGrowTextarea();
   initCardBorders();
   initScrollReveal();
+
+  // Page-specific rendering (no inline scripts needed)
+  if (document.getElementById('featured-projects')) renderFeaturedProjects();
+  if (document.getElementById('projects-grid')) { renderProjects(); initFilterBar(); }
+  if (document.getElementById('skills-scroll')) renderSkillsScroll();
+  if (document.getElementById('skills-container')) renderSkills();
+  if (document.getElementById('reviews-grid')) renderReviews();
+  if (document.getElementById('certs-container')) renderCertifications();
+  if (document.getElementById('contact-form')) initContactForm('https://formspree.io/f/xyzgpjay');
 });
