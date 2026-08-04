@@ -11,13 +11,13 @@ const projects = [
   },
   {
     id: 2,
-    title: 'Mango - Discord Bot',
-    desc: 'Mango is a custom-built Discord bot focused on community engagement, gamification, moderation, and interactive utilities, designed with scalable command handling and persistent data storage.',
-    tags: ['Personal', 'Bot Dev', 'Discord', 'Node.js', 'Javascript', 'Discord.js', 'Express.js', 'JSON', 'REST API', 'Automation'],
-    img: './assets/images/project2.webp',
-    demo: 'https://discord.com/oauth2/authorize?client_id=988621893726769193&permissions=8&scope=bot+applications.commands',
-    repo: 'https://github.com/DavidGjorgiev314/Mango-Bot.git',
-    media: []
+    title: 'Amanet Gastro Point - Employee Portal',
+    desc: 'A Firebase-backed shift scheduling web app for restaurant staff. Waiters submit shift requests for the current or next week; owners approve, decline, or edit shifts in real time, with push notifications and conflict detection.',
+    tags: ['Client', 'Web', 'HTML', 'CSS', 'JavaScript', 'Firebase', 'Firestore'],
+    img: './assets/images/project7.webp',
+    demo: '#',
+    repo: '#',
+    media: ['./assets/images/project7_01.webp', './assets/images/project7_02.webp', './assets/images/project7_03.webp']
   },
   {
     id: 3,
@@ -31,17 +31,37 @@ const projects = [
   },
   {
     id: 4,
-    title: 'Amanet Gastro Point - Employee Portal',
-    desc: 'A Firebase-backed shift scheduling web app for restaurant staff. Waiters submit shift requests for the current or next week; owners approve, decline, or edit shifts in real time, with push notifications and conflict detection.',
-    tags: ['Client', 'Web', 'HTML', 'CSS', 'JavaScript', 'Firebase', 'Firestore'],
-    img: './assets/images/project7.webp',
+    title: 'Watch Next - Mobile App',
+    desc: 'A personal movie and TV show tracker for two people, with per-episode progress tracking, custom lists, a friend activity feed, and push notifications for upcoming episodes.',
+    tags: ['Personal', 'Mobile', 'Flutter', 'Dart', 'Firebase', 'Riverpod', 'TMDB', 'Shorebird'],
+    img: './assets/images/project8.webp',
     demo: '#',
-    repo: '#',
-    media: ['./assets/images/project7_01.webp', './assets/images/project7_02.webp', './assets/images/project7_03.webp']
+    repo: 'https://github.com/DavidGjorgiev314/watch-next.git',
+    media: ['./assets/images/project8_01.png', './assets/images/project8_02.png', './assets/images/project8_03.png', './assets/images/project8_04.png', './assets/images/project8_05.png'],
   },
   {
     id: 5,
-    title: 'Investra Solutions',
+    title: 'The Digital Compass - Mobile Game',
+    desc: 'A narrative-driven social simulator that puts you inside a simulated smartphone. Navigate relationships, spot scams, and make choices that shape your story across branching paths with multiple endings.',
+    tags: ['Personal', 'Mobile', 'Game', 'Flutter', 'Dart', 'Firebase', 'Riverpod'],
+    img: './assets/images/project9.webp',
+    demo: '#',
+    repo: 'https://github.com/DavidGjorgiev314/The-Social-Compass.git',
+    media: ['./assets/images/project9_01.png', './assets/images/project9_02.png', './assets/images/project9_03.png', './assets/images/project9_04.png'],
+  },
+  {
+    id: 6,
+    title: 'Mango - Discord Bot',
+    desc: 'Mango is a custom-built Discord bot focused on community engagement, gamification, moderation, and interactive utilities, designed with scalable command handling and persistent data storage.',
+    tags: ['Personal', 'Bot Dev', 'Discord', 'Node.js', 'Javascript', 'Discord.js', 'Express.js', 'JSON', 'REST API', 'Automation'],
+    img: './assets/images/project2.webp',
+    demo: 'https://discord.com/oauth2/authorize?client_id=988621893726769193&permissions=8&scope=bot+applications.commands',
+    repo: 'https://github.com/DavidGjorgiev314/Mango-Bot.git',
+    media: []
+  },
+  {
+    id: 7,
+    title: 'Investra Solutions - Brand Website',
     desc: 'Multi-page business website for a trucking dispatch company, featuring team profiles, service offerings, and contact info. Built with Bootstrap 5, custom CSS animations, and a video background.',
     tags: ['Client', 'Web', 'HTML', 'CSS', 'Bootstrap', 'JavaScript'],
     img: './assets/images/project4.webp',
@@ -50,8 +70,8 @@ const projects = [
     media: []
   },
   {
-    id: 6,
-    title: 'PrimeTech E-Shop',
+    id: 8,
+    title: 'PrimeTech - E-Shop Mockup',
     desc: 'A modern e-commerce platform developed with Spring Boot, Thymeleaf, and Bootstrap for browsing and purchasing tech products.',
     tags: ['Personal', 'Web', 'Java', 'Spring Boot', 'Thymeleaf', 'Bootstrap', 'H2'],
     img: './assets/images/project5.webp',
@@ -60,7 +80,7 @@ const projects = [
     media: ['./assets/images/project5_01.webp', './assets/images/project5_02.webp', './assets/images/project5_03.webp', './assets/images/project5_04.webp', './assets/images/project5_05.webp', './assets/images/project5_06.webp'],
   },
   {
-    id: 7,
+    id: 9,
     title: 'Crypto Analysis - Web Application',
     desc: 'A full-stack platform providing cryptocurrency technical analysis using indicators and 7-day predictive modeling.',
     tags: ['Personal', 'Web', 'Java', 'PostgreSQL', 'Data Analysis'],
