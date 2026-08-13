@@ -652,7 +652,7 @@ main {
 .gallery-counter { font-family: var(--font-mono); font-size: 0.85rem; color: rgba(255,255,255,0.7); min-width: 54px; text-align: center; }
 
 .zoomable-img { cursor: zoom-in; transition: opacity 0.2s ease; }
-.zoomable-img:hover { opacity: 0.9; }
+.zoomable-img img:hover { opacity: 0.9; }
 .modal-overlay {
   display: none;
   position: fixed;

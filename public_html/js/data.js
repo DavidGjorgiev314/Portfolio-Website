@@ -155,9 +155,17 @@ const reviews = [
 
 const certifications = [
   {
+    name: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+    issuer: 'Microsoft',
+    date: 'Aug 2026',
+    badge: './assets/images/az900-badge.png',
+    image: './assets/images/az900-certificate.webp'
+  },
+  {
     name: 'Cambridge English Level 2 Certificate in ESOL International (First)*',
     issuer: 'Cambridge English',
     date: 'Jan 2020',
+    badge: './assets/images/cambridge-badge.jpg',
     image: './assets/images/certificate1.webp'
   }
 ];

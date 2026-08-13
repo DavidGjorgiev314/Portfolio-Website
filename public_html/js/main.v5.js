@@ -156,13 +156,19 @@ function renderCertifications() {
   if (!container) return;
   container.innerHTML = '';
   certifications.forEach(function(c) {
-    var card = document.createElement('div');
-    card.className = 'cert-card';
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'cert-card zoomable-img';
+    card.dataset.zoom = c.image;
+    card.setAttribute('aria-label', 'View ' + c.name + ' certificate');
     card.innerHTML =
-      '<img src="' + c.image + '" alt="' + c.name + '" class="cert-img zoomable-img" loading="lazy" decoding="async">' +
-      '<p class="cert-name">' + c.name + '</p>' +
-      '<p class="cert-issuer">' + c.issuer + '</p>' +
-      '<p class="cert-date">' + c.date + '</p>';
+      '<span class="cert-badge-wrap">' +
+        '<img src="' + c.badge + '" alt="' + c.name + ' badge" class="cert-badge" loading="lazy" decoding="async">' +
+      '</span>' +
+      '<span class="cert-name">' + c.name + '</span>' +
+      '<span class="cert-issuer">' + c.issuer + '</span>' +
+      '<span class="cert-date">' + c.date + '</span>' +
+      '<span class="cert-hint">Click to view</span>';
     container.appendChild(card);
   });
 }
@@ -508,7 +514,7 @@ function initZoomModal() {
 
   var openModal = function(clickedImg) {
     resetTransform();
-    modalImg.src = clickedImg.src;
+    modalImg.src = clickedImg.dataset.zoom || clickedImg.src;
     document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
     if (navbar) navbar.style.setProperty('display', 'none', 'important');

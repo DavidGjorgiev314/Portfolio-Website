@@ -78,14 +78,26 @@
   padding: 1.4rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 0.5rem;
+  cursor: pointer;
   transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
-.cert-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.cert-img { width: 100%; height: auto; object-fit: contain; border-radius: 8px; margin-bottom: 0.5rem; }
+.cert-card:hover, .cert-card:focus-visible { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.cert-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cert-badge-wrap {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 0.5rem;
+}
+.cert-badge { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
 .cert-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text); }
 .cert-issuer { font-size: 0.82rem; color: var(--muted); }
 .cert-date { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); font-weight: 500; }
+.cert-hint { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; }
 
 @media (max-width: 980px) {
   .timelines-wrap { grid-template-columns: 1fr; gap: 2rem; }
