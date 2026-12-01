@@ -33,7 +33,7 @@ A fast, accessible, **zero-build** personal portfolio for a Computer Science Eng
 | Fonts | Google Fonts â€” Space Grotesk, Inter, JetBrains Mono |
 | Forms | [Formspree](https://formspree.io/) |
 | Icons | [Devicon](https://devicon.dev/), [SVG Repo](https://www.svgrepo.com/) |
-| Hosting | Static shared hosting (Namecheap) |
+| Hosting | Cloudflare Pages |
 
 No bundler, transpiler, or package manager â€” everything runs directly in the browser. Third-party libraries are loaded from CDNs.
 
@@ -48,6 +48,9 @@ public_html/
 ├── skills.html           # Skills grouped by category
 ├── experience.html       # Work / education timeline + certifications
 ├── contact.html          # Contact form (Formspree) + map
+├── 404.html              # Not-found page
+├── robots.txt            # Crawler directives + sitemap reference
+├── sitemap.xml           # Page index for search engines
 ├── css/
 │   ├── global.css         # Design system, nav, footer, loader, modals, glitch
 │   ├── index.css          # Hero, stats panel, reviews, marquee
@@ -116,13 +119,15 @@ Key tokens: `--accent` (crimson), `--accent-2` (aqua), `--grad`, `--bg`, `--text
 
 ## Deployment & Caching
 
-Deploy by uploading the contents of `public_html/` to your web root.
+Hosted on **Cloudflare Pages**, connected to this repo. Pushing to `master` triggers an automatic deploy.
 
-**Important â€” aggressive host caching.** Shared hosts (e.g. Namecheap / LiteSpeed, or Cloudflare) often cache static assets **by path** and ignore `?v=` query strings. To guarantee visitors get fresh CSS/JS after a change:
+- **Build command:** none
+- **Build output directory:** `public_html`
+- **Clean URLs** (`/projects`, `/skills`, …) are handled natively by Pages — no `_redirects` file is needed and adding one causes a redirect loop.
+- `404.html` is served automatically for unknown routes.
+- `robots.txt` and `sitemap.xml` live in the publish root.
 
-1. Rename the changed file with a new version (e.g. `main.v5.js` → `main.v6.js`).
-2. Update the `<link>` / `<script>` references in all five HTML files.
-3. (Optional) Purge the LiteSpeed / Cloudflare cache in the hosting panel.
+**Cache busting.** Cloudflare caches static assets aggressively by path. After changing CSS/JS, either bump the filename (e.g. `main.v5.js` → `main.v6.js`) and update the references in all HTML files, or purge the cache from the Cloudflare dashboard.
 
 The page loader's critical CSS and hide logic are **inlined in each page's `<head>`**, so the site never gets stuck behind the loader even if an external file is momentarily cached or fails to load.
 

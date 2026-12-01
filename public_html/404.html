@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="David Gjorgiev" />
+<meta property="og:url" content="https://davidgjorgiev.com/404" />
+<meta property="og:title" content="404 — Route Not Found | David Gjorgiev" />
+<meta property="og:description" content="This route does not exist." />
+<meta name="author" content="David Gjorgiev" />
+<title>404 — Route Not Found | David Gjorgiev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function() {
+    const t = localStorage.getItem('theme') || 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  .page-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0a0a0b;transition:opacity .45s ease,visibility .45s ease}
+  html[data-theme="light"] .page-loader{background:#e6e9ef}
+  html.site-ready .page-loader{opacity:0;visibility:hidden;pointer-events:none}
+
+  .err-panel {
+    max-width: 720px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .err-winbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .err-winbar .win-dots { display: inline-flex; gap: 5px; margin-right: 0.35rem; }
+  .err-winbar .win-dots i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--border-strong); display: block;
+  }
+  .err-code {
+    font-family: var(--font-mono);
+    color: var(--accent-2);
+    margin-left: auto;
+    letter-spacing: 0.06em;
+  }
+  .err-body {
+    padding: 2rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+  .err-line { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .err-prompt { color: var(--accent); flex-shrink: 0; }
+  .err-line code {
+    font-family: inherit;
+    color: var(--text);
+    word-break: break-all;
+  }
+  .err-out { color: var(--muted); padding-left: 1.35rem; }
+  .err-out strong { color: var(--accent); font-weight: 600; }
+  .err-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 560px) {
+    .err-body { padding: 1.5rem 1.15rem; font-size: 0.82rem; }
+  }
+</style>
+<script>
+  (function(){
+    function ready(){ document.documentElement.classList.add('site-ready'); }
+    if (document.readyState !== 'loading') { setTimeout(ready, 200); }
+    else { document.addEventListener('DOMContentLoaded', function(){ setTimeout(ready, 250); }); }
+    window.addEventListener('load', ready);
+    setTimeout(ready, 3000);
+  })();
+</script>
+<link rel="stylesheet" href="/css/global.css">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="manifest" href="/assets/favicon/site.webmanifest">
+</head>
+<body>
+<div class="page-loader" id="page-loader" aria-hidden="true">
+  <div class="loader-box">
+    <div class="loader-logo glitch" data-text="fsociety">fsociety</div>
+    <div class="loader-line"><span class="loader-bar"></span></div>
+    <div class="loader-status">&gt; decrypting <span id="loader-target">session</span>...</div>
+  </div>
+</div>
+<div class="bg-fx" aria-hidden="true">
+  <div class="term-scroll" id="term-scroll"></div>
+  <div class="term-rain" id="term-rain"></div>
+  <div class="term-scanlines"></div>
+  <div class="term-vignette"></div>
+</div>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">DavidGjorgiev.dev</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/skills">Skills</a></li>
+      <li><a href="/experience">Experience</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="toggle-label">Light</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="page-hero">
+    <span class="hero-eyebrow">// signal lost</span>
+    <h1 class="glitch" data-text="404">404</h1>
+    <p class="page-hero-sub">This route doesn't exist. The request hit a dead end.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="err-panel">
+      <div class="err-winbar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span>david@portfolio: ~/route</span>
+        <span class="err-code" id="err-path">ERR_NOT_FOUND</span>
+      </div>
+      <div class="err-body">
+        <div class="err-line">
+          <span class="err-prompt">$</span>
+          <code>curl -I <span id="err-url">/unknown</span></code>
+        </div>
+        <div class="err-out">HTTP/1.1 <strong>404 Not Found</strong></div>
+        <div class="err-out">the requested resource was not found on this server.</div>
+        <div class="err-line" style="margin-top:1.25rem">
+          <span class="err-prompt">$</span>
+          <code>cd /home</code>
+        </div>
+        <div class="err-out">redirecting to a known route...</div>
+      </div>
+    </div>
+
+    <div class="err-actions">
+      <a href="/" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Return Home</span>
+      </a>
+      <a href="/projects" class="btn-secondary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>View Projects</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-copy">&copy; <span id="year"></span> David Gjorgiev. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://github.com/DavidGjorgiev314" target="_blank" rel="noopener" class="footer-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/david-gjorgiev-bb02851a0/" target="_blank" rel="noopener" class="footer-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:davidgorgiev6@gmail.com" class="footer-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.749L12 10.183l9.615-6.362h.749A1.636 1.636 0 0 1 24 5.457z"/></svg>
+      Email
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/main.v5.js" defer></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var p = window.location.pathname;
+  if (p && p !== '/') {
+    document.getElementById('err-url').textContent = p;
+    document.getElementById('err-path').textContent = 'ERR_404';
+  }
+</script>
+</body>
+</html>
