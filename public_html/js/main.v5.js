@@ -626,7 +626,7 @@ function initZoomModal() {
 var TextScramble = (function() {
   function TextScramble(el) {
     this.el = el;
-    this.chars = '!<>-_\\/[]{}—=+*^?#01';
+    this.chars = '!<>-_\\/[]{}-=+*^?#01';
     this.update = this.update.bind(this);
   }
   TextScramble.prototype.setText = function(newText) {

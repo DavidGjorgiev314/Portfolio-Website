@@ -22,7 +22,7 @@ const projects = [
   {
     id: 3,
     title: 'Baking Bread - Loyalty App',
-    desc: 'A full-stack loyalty rewards app for a 6-location fast food chain in Skopje. Customers earn points, redeem free meals via QR code, and browse a full digital menu. Includes a real-time admin scanner, owner dashboard, bilingual EN/MK support, and push notifications — built with Flutter and Firebase.',
+    desc: 'A full-stack loyalty rewards app for a 6-location fast food chain in Skopje. Customers earn points, redeem free meals via QR code, and browse a full digital menu. Includes a real-time admin scanner, owner dashboard, bilingual EN/MK support, and push notifications - built with Flutter and Firebase.',
     tags: ['Personal', 'Mobile', 'Flutter', 'Dart', 'Firebase', 'Android', 'iOS'],
     img: './assets/images/project3.webp',
     demo: '#',

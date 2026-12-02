@@ -1,6 +1,6 @@
 # David Gjorgiev â€” Portfolio
 
-A fast, accessible, **zero-build** personal portfolio for a Computer Science Engineer, styled around a *Mr. Robot*â€“inspired hacker/terminal aesthetic â€” deep crimson + aqua on a dark terminal backdrop, with a live "executing commands" background, glitch text, and a signature animated dark/light theme switch.
+A fast, accessible, **zero-build** personal portfolio for a Computer Science Engineer, styled around a *Mr. Robot* inspired hacker/terminal aesthetic deep crimson + aqua on a dark terminal backdrop, with a live "executing commands" background, glitch text, and a signature animated dark/light theme switch.
 
 > **Live:** [davidgjorgiev.com](https://davidgjorgiev.com)
 
@@ -59,7 +59,7 @@ public_html/
 │   ├── experience.css     # Timeline, certifications
 │   └── contact.css        # Contact form, info cards, map
 ├── js/
-│   ├── data.js            # Data arrays — projects, skills, reviews, certifications
+│   ├── data.js            # Data arrays - projects, skills, reviews, certifications
 │   └── main.v5.js         # Rendering, animations, terminal, theme, modals
 └── assets/
     ├── David_Gjorgiev_CV.pdf
@@ -123,7 +123,7 @@ Hosted on **Cloudflare Pages**, connected to this repo. Pushing to `master` trig
 
 - **Build command:** none
 - **Build output directory:** `public_html`
-- **Clean URLs** (`/projects`, `/skills`, …) are handled natively by Pages — no `_redirects` file is needed and adding one causes a redirect loop.
+- **Clean URLs** (`/projects`, `/skills`, …) are handled natively by Pages - no `_redirects` file is needed and adding one causes a redirect loop.
 - `404.html` is served automatically for unknown routes.
 - `robots.txt` and `sitemap.xml` live in the publish root.
 
